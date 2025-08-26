@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "types": ["node"],
+    "types": ["node", "jest"],
     "useUnknownInCatchVariables": false,
     "resolveJsonModule": true,
     "target": "es2022",

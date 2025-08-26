@@ -11,6 +11,10 @@ import rateLimit from "express-rate-limit";
 import { devMode } from "./config/server.config";
 import schoolRoute from "./routes/school.routes";
 import todoListRoute from "./routes/todoList.routes";
+import libraryRoute from "./routes/library.routes";
+import mongoDbConnect from "./config/mongodb";
+mongoDbConnect()
+
 dotenv.config({ path: "./.env" });
 const app = express();
 app.set("trust proxy", 1);
@@ -34,7 +38,7 @@ app.use(express.urlencoded({ extended: true, limit: "10kb" }));
 
 app.use("/api/v1/school", schoolRoute);
 app.use("/api/v1/todo", todoListRoute);
-
+app.use("/api/v1/library", libraryRoute)
 app.all(/(.*)/, (req, res, next) => {
   next(
     new appError(

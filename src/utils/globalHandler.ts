@@ -33,6 +33,39 @@ export function globalHandler(
       "NOT_FOUND"
     );
   }
+  // * mongo db error handlers
+  if (error.code === 11000) {
+    const field = Object.keys(error.keyValue)[0];
+    error = new appError(
+      `Duplicate value for field '${field}': ${error.keyValue[field]}`,
+      409,
+      "DUPLICATE_ERROR"
+    );
+  }
+  if (error.name === "ValidationError") {
+    const messages = Object.values(error.errors).map(
+      (err) => (err as { message: string }).message
+    );
+    error = new appError(messages.join(", "), 400, "VALIDATION_ERROR");
+  }
+  if (error.name === "CastError") {
+    error = new appError(
+      `Invalid ${error.path}: ${error.value}`,
+      400,
+      "CAST_ERROR"
+    );
+  }
+  if (
+    error.name === "MongoNetworkError" ||
+    error.name === "MongooseServerSelectionError"
+  ) {
+    error = new appError(
+      "Database connection failed",
+      503,
+      "DB_CONNECTION_ERROR"
+    );
+  }
+
   res.status(error.statusCode || 500).json({
     status: error.status || "error",
     message: error.message,
