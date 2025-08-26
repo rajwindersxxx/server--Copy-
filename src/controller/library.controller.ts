@@ -1,4 +1,4 @@
-import { Library } from "../MongoDBModel";
+import { Library } from "./../MongoDBModel";
 import { catchAsync } from "../utils/catchAsync";
 // import response from "../utils/response";
 
@@ -18,7 +18,10 @@ export class libraryController {
     });
   });
   static getBooks = catchAsync(async (req, res, _next) => {
-    const data = await Library.find();
+    // const filter = new APIFeatures(req, Library).paginate();
+    // const docs = await filter.query
+    // console.log(docs)
+    const data = await Library.find().select("bookName");
     res.status(200).json({
       status: "success",
       data,
